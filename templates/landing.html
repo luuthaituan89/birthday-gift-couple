@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Một điều bất ngờ...</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="landing-body">
+  <div class="qr-stars"></div>
+  <div class="qr-floating-hearts" id="floatingHearts"></div>
+
+  <p class="landing-eyebrow">✨ dành riêng cho bạn ✨</p>
+
+  <div class="hand-scene">
+    <!-- Bàn tay -->
+    <svg class="hand-svg" viewBox="0 0 400 420" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="skinGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#ffe0c2"/>
+          <stop offset="100%" stop-color="#e8a978"/>
+        </linearGradient>
+        <linearGradient id="skinShadow" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#000" stop-opacity="0"/>
+          <stop offset="100%" stop-color="#000" stop-opacity="0.12"/>
+        </linearGradient>
+      </defs>
+
+      <!-- cổ tay / cánh tay -->
+      <rect x="160" y="330" width="80" height="150" rx="34" fill="url(#skinGrad)"/>
+      <rect x="160" y="330" width="80" height="150" rx="34" fill="url(#skinShadow)"/>
+
+      <!-- lòng bàn tay -->
+      <ellipse cx="200" cy="295" rx="82" ry="62" fill="url(#skinGrad)"/>
+      <ellipse cx="200" cy="295" rx="82" ry="62" fill="url(#skinShadow)"/>
+
+      <!-- ngón cái -->
+      <g transform="rotate(-38 132 292)">
+        <rect x="112" y="252" width="34" height="98" rx="17" fill="url(#skinGrad)"/>
+      </g>
+
+      <!-- các ngón tay -->
+      <rect x="140" y="178" width="28" height="112" rx="14" fill="url(#skinGrad)"/>
+      <rect x="172" y="150" width="30" height="145" rx="15" fill="url(#skinGrad)"/>
+      <rect x="206" y="158" width="28" height="135" rx="14" fill="url(#skinGrad)"/>
+      <rect x="238" y="182" width="24" height="108" rx="12" fill="url(#skinGrad)"/>
+
+      <!-- nếp lòng bàn tay -->
+      <path d="M 155 300 Q 200 320 245 300" stroke="#d99a6c" stroke-width="3" fill="none" stroke-linecap="round" opacity="0.5"/>
+      <path d="M 160 320 Q 200 335 240 320" stroke="#d99a6c" stroke-width="3" fill="none" stroke-linecap="round" opacity="0.4"/>
+    </svg>
+
+    <!-- Bó hoa đặt trên lòng bàn tay -->
+    <div class="bouquet">
+      <span class="leaf leaf-l">🍃</span>
+      <span class="flower f1">🌷</span>
+      <span class="flower f2">🌹</span>
+      <span class="flower f3">🌸</span>
+      <span class="flower f4">🌼</span>
+      <span class="flower f5">🌷</span>
+      <span class="leaf leaf-r">🍃</span>
+      <span class="ribbon">🎀</span>
+    </div>
+
+    <!-- Nút bấm to nằm trên bàn tay -->
+    <button class="gift-btn" onclick="window.location.href='{{ reveal_url }}'">
+      🌷 Nhận hoa từ anh
+    </button>
+  </div>
+
+  <p class="landing-caption">Chạm vào đoá hoa trên tay anh nhé 💌</p>
+
+  <script src="{{ url_for('static', filename='js/landing.js') }}"></script>
+</body>
+</html>
