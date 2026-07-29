@@ -26,7 +26,7 @@
       <div class="balloons">
         <span>🎈</span><span>🎈</span><span>🎈</span><span>🎈</span><span>🎈</span>
       </div>
-      <div class="signature">— luôn yêu em, mãi mãi 💌</div>
+      <div class="signature">— luôn yêu em, mãi mãi <span id="pdfBtn" class="pdf-trigger" title="Tải thiệp">💌</span></div>
     </div>
 
     <!-- Rèm sân khấu -->
@@ -45,8 +45,23 @@
 
   <div class="stage-floor"></div>
 
+  <!-- Tấm thiệp dùng riêng để xuất PDF (không hiện trên màn hình, chỉ dùng để chụp) -->
+  <div id="pdfCard" class="pdf-card">
+    <div class="pdf-card-inner">
+      <p class="pdf-eyebrow">🎂 Chúc mừng sinh nhật 🎂</p>
+      <h1 class="pdf-title">{{ partner_name }}</h1>
+      {% if birthday_date %}<p class="pdf-date">{{ birthday_date }}</p>{% endif %}
+      <div class="pdf-flowers">🌸 🌷 🌹 🌼 🌸</div>
+      <p class="pdf-message">{{ birthday_message }}</p>
+      <div class="pdf-flowers">🌷 🌸 🌼</div>
+      <p class="pdf-signature">— luôn yêu em, mãi mãi 💌</p>
+    </div>
+  </div>
+
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/canvas-confetti/1.9.3/confetti.browser.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
   <script src="{{ url_for('static', filename='js/reveal.js') }}"></script>
 </body>
 </html>

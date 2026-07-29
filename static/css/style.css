@@ -185,6 +185,45 @@ body { font-family: 'Quicksand', sans-serif; overflow-x: hidden; }
 }
 .signature { font-family: 'Great Vibes', cursive; font-size: 26px; color: #ffd1e0; opacity: .9; }
 
+.pdf-trigger {
+  cursor: pointer;
+  display: inline-block;
+  transition: transform .2s ease, filter .2s ease;
+}
+.pdf-trigger:hover { transform: scale(1.25) rotate(-6deg); filter: drop-shadow(0 0 8px rgba(255,209,224,.8)); }
+.pdf-trigger.loading { animation: pdfPulse 1s ease-in-out infinite; cursor: wait; }
+@keyframes pdfPulse { 0%,100% { opacity: 1; } 50% { opacity: .4; } }
+
+/* ===== Tấm thiệp dùng riêng để chụp xuất PDF (không hiện trên màn hình) ===== */
+.pdf-card {
+  position: fixed;
+  top: 0;
+  left: -9999px;
+  width: 700px;
+  font-family: 'Quicksand', sans-serif;
+}
+.pdf-card-inner {
+  box-sizing: border-box;
+  width: 700px;
+  padding: 70px 55px;
+  background: linear-gradient(160deg, #2a1030 0%, #3d1a45 55%, #2a1030 100%);
+  border: 8px solid var(--theme-color, #ff5d8f);
+  border-radius: 28px;
+  text-align: center;
+  color: #fff8f0;
+}
+.pdf-eyebrow { letter-spacing: 3px; font-size: 15px; opacity: .8; margin-bottom: 10px; }
+.pdf-title {
+  font-family: 'Great Vibes', cursive;
+  font-size: 66px;
+  color: var(--theme-color, #ff5d8f);
+  margin-bottom: 6px;
+}
+.pdf-date { font-size: 15px; opacity: .75; letter-spacing: 2px; margin-bottom: 22px; }
+.pdf-flowers { font-size: 30px; letter-spacing: 12px; margin: 10px 0; }
+.pdf-message { font-size: 21px; line-height: 1.9; margin: 20px 0; }
+.pdf-signature { font-family: 'Great Vibes', cursive; font-size: 30px; color: #ffd1e0; margin-top: 20px; }
+
 .balloons { display: flex; justify-content: center; gap: 22px; font-size: 34px; margin: 10px 0 20px; }
 .balloons span { display: inline-block; animation: bob 3.2s ease-in-out infinite; }
 .balloons span:nth-child(2) { animation-delay: .3s; }

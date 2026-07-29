@@ -70,4 +70,46 @@ function afterOpen() {
 
 openBtn.addEventListener('click', openCurtains);
 
+// ===== Xuất thiệp ra PDF =====
+const pdfBtn = document.getElementById('pdfBtn');
+const pdfCard = document.getElementById('pdfCard');
+
+function downloadCardAsPdf() {
+  if (typeof html2canvas !== 'function' || !window.jspdf) {
+    alert('Không tải được thư viện xuất PDF. Kiểm tra lại kết nối mạng rồi thử lại nhé.');
+    return;
+  }
+  if (pdfBtn.classList.contains('loading')) return; // tránh bấm nhiều lần liên tiếp
+
+  pdfBtn.classList.add('loading');
+
+  html2canvas(pdfCard, { scale: 2, useCORS: true, backgroundColor: null })
+    .then((canvas) => {
+      const { jsPDF } = window.jspdf;
+      const imgData = canvas.toDataURL('image/png');
+
+      // Giữ đúng tỉ lệ khung hình của tấm thiệp khi xuất ra trang PDF
+      const widthMM = 148; // khổ A5 chiều ngang, cho vừa tay cầm/in
+      const heightMM = widthMM * (canvas.height / canvas.width);
+
+      const doc = new jsPDF({
+        orientation: heightMM > widthMM ? 'portrait' : 'landscape',
+        unit: 'mm',
+        format: [widthMM, heightMM],
+      });
+
+      doc.addImage(imgData, 'PNG', 0, 0, widthMM, heightMM);
+      doc.save('thiep-sinh-nhat.pdf');
+    })
+    .catch((err) => {
+      console.error('Lỗi xuất PDF:', err);
+      alert('Có lỗi khi tạo PDF, thử lại nhé.');
+    })
+    .finally(() => {
+      pdfBtn.classList.remove('loading');
+    });
+}
+
+pdfBtn.addEventListener('click', downloadCardAsPdf);
+
 // Tự động gợi ý mở màn sau vài giây nếu người dùng chưa bấm (nhẹ nhàng rung nút, không tự mở)
